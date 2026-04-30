@@ -1,1 +1,1 @@
-Welcome to the augur wiki!
+Welcome to the CollectOSS wiki!
