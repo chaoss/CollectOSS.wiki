@@ -1,22 +1,26 @@
+## Why is there a new project that I need to migrate to?
 
-## Why the name?
+See [this announcement](https://chaoss.community/public-update-on-recent-events-at-chaoss/) from the CHAOSS board.
+
+
+## Why was the new name chosen?
 
 The name CollectOSS (pronounced: collect us) was picked as a nod to the purpose of the project (collecting data on open source repositories) while being easy-to-remember. The OSS suffix is also intended to evoke a shared purpose with the CHAOSS organization, whose name also ends with OSS.
 
 ## Who are the maintainers?
 
-To provide the project with a strong community foundation, this project is stewarded by a transitionary set of maintainers. Those maintainers are:
+To provide the project with a strong community foundation, this project is stewarded by a transition team of maintainers. Those maintainers are:
 
 - Adrian Edwards  
 - Josh Berkus  
 - Cali Dolfi  
 - Shlok Gilda
 
-More information can be found in [MAINTAINERS.md](http://MAINTAINERS.md)
+More information can be found in [MAINTAINERS.md](https://github.com/chaoss/CollectOSS/blob/main/MAINTAINERS.md)
 
 ## How will the project be governed?
 
-The transitionary maintainers have introduced a governance process that is based on a template from the CNCF. This document is available at [GOVERNANCE.md](http://GOVERNANCE.md) in the repository and outlines the policies and procedures for maintainer addition, maintainer removal, voting, governance changes, and more. Feedback is always welcome and changes to this document are possible with a ⅔ vote of the maintainers.
+The transitional maintainer team has introduced a governance process that is based on a template from the CNCF. This document is available at [GOVERNANCE.md](https://github.com/chaoss/CollectOSS/blob/main/GOVERNANCE.md) in the repository and outlines the policies and procedures for maintainer addition, maintainer removal, voting, governance changes, and more. Feedback is always welcome and changes to this document are possible with a ⅔ vote of the maintainers.
 
 ## Why did the repository get rebased?
 
@@ -24,7 +28,7 @@ The disruption of our original repository offered us a rare opportunity to revie
 
 Throughout the nearly 10 years of commit history in the project, a lot of extraneous files were added to version control and later deleted. These files included:
 
- - build output generated from the source such as javascript builds of the frontend and docs, as well as source maps and a \`node\_modules\` folder  
+ - build output generated from the source such as javascript builds of the frontend and docs, as well as source maps and a `node_modules` folder  
  - `*.whl` and `*.egg` and other python packaging files that can be regenerated  
  - `*.ipynb` - since-deleted jupyter notebooks which often contain lots of generated output. These were likely migrated to https://github.com/chaoss/wg-data-science/ a long time ago.  
  - Other large since-deleted binary files (such as fonts)  
@@ -34,11 +38,11 @@ Throughout the nearly 10 years of commit history in the project, a lot of extran
 
 To make these changes, a rebase of the entire repository history was required.
 
-This change has resulted in the cloned size of the repository dropping by nearly 50% (\~118 MiB vs 220 MiB). Removing this old baggage means a more efficient repository that prioritizes the forward movement of the project and friendliness to new contributors over the preservation of every historical artifact.
+This change has resulted in the cloned size of the repository dropping by nearly 50% (~118 MiB vs 220 MiB). Removing this old baggage means a more efficient repository that prioritizes the forward movement of the project and friendliness to new contributors over the preservation of every historical artifact.
 
 This rebase has not modified any authorship attribution, timestamps, or licenses that were part of the code. All code retains its original authorship attribution under the MIT license.
 
-If you have questions or would like help understanding how this change affects you, please reach out on slack and the maintainers are happy to assist you\!
+If you have questions or would like help understanding how this change affects you, please reach out on slack and the maintainers are happy to assist you!
 
 ## What about the issues?
 
