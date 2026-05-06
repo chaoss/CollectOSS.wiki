@@ -21,17 +21,12 @@ Drop the v1.0.0 images into your existing `docker-compose.yml`:
 - `ghcr.io/chaoss/collectoss:v1.0.0` — backend
 - `ghcr.io/chaoss/collectoss-database:v1.0.0` — PostgreSQL
 - `ghcr.io/chaoss/collectoss-keyman:v1.0.0` — key orchestrator
-- `ghcr.io/chaoss/collectoss-rabbitmq:v1.0.0` — RabbitMQ (see caveat)
 
-Pin to `:v1.0.0`. `:latest` exists but auto-updates aren't recommended.
+Pin to `:v1.0.0`. Avoid `:latest` — future releases may ship migrations that touch your data, and pinning forces you through the release notes before upgrading.
 
-#### Bringing data with you
+Your existing `.env` works as-is in v1.0.0: `AUGUR_*` env vars and the `augur_data` / `augur_operations` / `spdx` schema names are unchanged, so existing volumes, queues, and passwords keep working.
 
-Reuse your existing `.env` — variable names (`AUGUR_DB`, `AUGUR_RABBITMQ_*`, `AUGUR_GITHUB_API_KEY`, etc.) and schema names (`augur_data`, `augur_operations`, `spdx`) are unchanged. Keep your existing Postgres and RabbitMQ passwords so existing volumes and queues keep working.
-
-#### Schema migrations
-
-Alembic auto-applies three migrations on first boot (none touch row data):
+Alembic auto-applies three migrations on first boot, none of which touch row data:
 
 - Augur → CollectOSS rename in schema **comments** ([#2](https://github.com/chaoss/CollectOSS/pull/2))
 - Loosened uniqueness on contributor alias emails ([#288](https://github.com/chaoss/CollectOSS/pull/288))
@@ -39,32 +34,16 @@ Alembic auto-applies three migrations on first boot (none touch row data):
 
 #### RabbitMQ
 
-The `collectoss-rabbitmq` image defaults to user `collectoss` / vhost `collectoss_vhost`. If your stack still uses the Augur defaults (`augur` / `augur_vhost`), **stay on the Augur v0.92.0 rabbit image** — v1.0.0 is compatible with it.
-
-To cut over later, update user/vhost from `augur` → `collectoss` and `augur_vhost` → `collectoss_vhost` in:
-
-1. `.env`
-2. The `core` service env-var defaults in `docker-compose.yml` (the `${AUGUR_RABBITMQ_USERNAME:-...}` / `${...VHOST:-...}` fallbacks)
-3. The `flower` service env vars, if flower is enabled
-
-Then swap the image to `ghcr.io/chaoss/collectoss-rabbitmq:v1.0.0` and restart.
-
-#### Redis & Keyman
-
-Redis is unmodified upstream: leave it alone. Keyman only talks to Redis, so `ghcr.io/chaoss/collectoss-keyman:v1.0.0` swaps in cleanly any time.
+Stay on the Augur v0.92.0 rabbitmq image. The `collectoss-rabbitmq` image has baked-in credentials we don't recommend running with — the v1.0.0 backend is compatible with the Augur image, so there's no reason to swap it out yet.
 
 #### Suggested swap order
 
-`core` → `database` → `keyman` → `rabbitmq` (when ready to reconfigure). Leave Redis alone.
+`core` → `database` → `keyman`. Leave Redis and RabbitMQ alone.
 
 #### Rollback
 
-The migrations don't modify row data, so the DB stays operationally fine for the old Augur image. But alembic on Augur may refuse to start if it sees a newer stamped revision. If rollback doesn't come back cleanly, ask in `#wg-collectoss-8knot` rather than improvising — the fix depends on how far v1.0.0 got before breaking.
+The migrations don't modify row data, so the DB stays operationally fine for the old Augur image. But Alembic on Augur may refuse to start if it sees a newer stamped revision. If rollback doesn't come back cleanly, ask in `#wg-collectoss-8knot` rather than improvising — the fix depends on how far v1.0.0 got before breaking.
 
 ### Manual (non-Docker) deployments
 
-Bare-metal installs are no longer supported. Migrate to Docker first, then follow the steps above.
-
-1. Back up the database (`pg_dump`) and `.env` / config.
-2. Stand up Augur on Docker against the backed-up data, confirm it runs.
-3. Drop in the v1.0.0 images per above.
+Bare-metal installs aren't supported. Ask in `#wg-collectoss-8knot` and we'll help you migrate to Docker.
