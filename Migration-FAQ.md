@@ -66,7 +66,9 @@ If you notice any problems with the issues that were copied over, please reach o
 ## What else changed?
 
 **Deprecation of manual installation procedure**
+
 As part of this renaming process, we noticed many places in the project files and documentation that refer to older, unsupported methods of installing the project. Many of these references were removed to help avoid confusion and make the transition process easy for both new and existing contributors.
 
 **Version numbering scheme**
+
 Because this is a new project, the version numbering scheme for the project has also been reset, with the initial release being tagged as v1.0.0. This version numbering logically follows from the v0.X.Y numbering scheme that contributors are likely used to previously, while signalling that this is the start of something that is both new and stable.
