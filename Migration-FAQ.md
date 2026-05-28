@@ -1,7 +1,14 @@
-## Why is there a new project that I need to migrate to?
+## Why is there a new project that I need to migrate to/why the split?
 
-See [this announcement](https://chaoss.community/public-update-on-recent-events-at-chaoss/) from the CHAOSS board.
+Long story short, the Augur project has been moved outside of the CHAOSS organization and is no longer part of CHAOSS. See [this announcement](https://chaoss.community/public-update-on-recent-events-at-chaoss/) from the CHAOSS board for more details.
 
+## How does this project relate to other similar projects?
+
+CollectOSS, like Augur before it, is focused on gathering data from git-based forges, enabling downstream tools such as 8Knot to utilize the data for community health analysis.
+
+While both projects are originally based on the same Python codebase, the two are now separate, independent projects with different governance and set of maintainers behind each. 
+
+CollectOSS is not an AI rewrite, it is a continuation of the work that came before it with a stronger focus on open,  community-first development practices.
 
 ## Why was the new name chosen?
 
