@@ -4,7 +4,7 @@ Long story short, the Augur project has been moved outside of the CHAOSS organiz
 
 ## How does this project relate to other similar projects?
 
-CollectOSS, like Augur before it, is focused on gathering data from git-based forges, enabling downstream tools such as 8Knot to utilize the data for community health analysis.
+CollectOSS, like Augur before it, is focused on gathering data from git-based forges, enabling downstream tools such as 8Knot to utilize the data for community health analysis. Acknowledgement of the shared history, and all the people who helped get this project to where it is, can be found in the [CREDITS.md](https://github.com/chaoss/CollectOSS/blob/main/CREDITS.md) file.
 
 While both projects are originally based on the same Python codebase, the two are now separate, independent projects with different governance and set of maintainers behind each. 
 
