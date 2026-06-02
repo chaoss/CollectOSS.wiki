@@ -10,7 +10,7 @@ This page documents the current state of platform support
 | pull request files | :heavy_check_mark: | :warning:  | :x:  |
 | issues | :warning: | :warning:  | :x:  |
 | issue comments | :heavy_check_mark: | :warning:  | :x:  |
-| [repository topics/categories](https://github.com/chaoss/augur/issues/2755) | :x: | :x:  | :x:  |
+| repository topics/categories | :x: ([#33](https://github.com/chaoss/CollectOSS/issues/33)) | :x:  | :x:  |
 | contributors | :heavy_check_mark: | :warning:  | :x:  |
 |  | :heavy_check_mark: | :warning:  | :x:  |
 |  | :heavy_check_mark: | :warning:  | :x:  |
