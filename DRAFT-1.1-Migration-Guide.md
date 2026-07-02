@@ -1,3 +1,5 @@
+This page covers migrating from CollectOSS v1.0 to CollectOSS v1.1. Since this release contains several changes that may affect the configuration of existing instances, we are providing this migration guide with suggestions for how to handle some of the changes.
+
 ## Schema names
 
 v1.1 has renamed the core database schemas. If you have queries that are hardcoded to relying on the schema names, please rename them as follows:
@@ -14,6 +16,8 @@ If your deployment has downstream applications relying on hardcoded schemas, we 
 ## Environment Variables
 
 CollectOSS v1.1 introduces a new environment variable subsystem that allows the application to read from environment variables that are present with either the new `COLLECTOSS_` or the old `AUGUR_` prefixes. We recommend you migrate to the new names at your convenience. 
+
+Any environment variables that don't have a prefix, such as `CONFIG_DATADIR` can remain the same.
 
 ## Config File Naming
 
