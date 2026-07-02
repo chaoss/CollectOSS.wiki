@@ -25,15 +25,24 @@ CollectOSS v1.1 also changed the name of the primary config file from `augur.jso
 
 ## Docker Entrypoints
 
+## RabbitMQ
 
+The custom RabbitMQ image that Augur shipped with was known to require the RabbitMQ credentials to be provided at build time (which were then baked into the image). CollectOSS v1.1 removes this problem by eliminating redundant or moot configuration files/lines, and relies on environment variables and path mounts, along with the upstream `rabbitmq:4.1-management-alpine` container image to provide the RabbitMQ service for the data collection portions of CollectOSS.
 
 ## Optional: Database rename
 This part concerns renaming your database. This is a breaking change for anything that is connected to your database and is completely optional. It is recommended, but not required to perform this step after you have already migrated to collectoss 1.1.
 
 
 To rename your database:
-1. stop collection (using a command like `docker stop collectoss-redis-1 collectoss-core-1 collectoss-rabbitmq-1 collectoss-flower-1 collectoss-keyman-1 collectoss-core-1` if your docker compose file was started from a folder called "collectoss") 
-2. ensure that all connections to the database are disconnected (you may need to create a new database just to connect and issue the following command)
-3. run `ALTER DATABASE augur RENAME TO collectoss;` (or choose your own new name instead of CollectOSS)
-4. ensure that the new database name is being supplied to environment variables for collectoss containers (specifically: database, core, and flower)
-5. Ensure other downstream applications that connect to your database are updated too, including: the collectoss-monitoring stack (if in use), as well as 8Knot or any other downstream tools connecting to your database for analysis work.
+1. Ensure you have an adequate backup. These instructions will not alter the contents of your CollectOSS database, but this process involves potentially creating and deleting a temporary database. Mistyping these commands may lead to data loss. 
+1. Stop CollectOSS but keep your database online (using a command like `docker stop collectoss-redis-1 collectoss-core-1 collectoss-rabbitmq-1 collectoss-flower-1 collectoss-keyman-1 collectoss-core-1` if your docker compose file was started from a folder called "collectoss") 
+1. Ensure that all connections to the database are disconnected. Note that some may still be present from other applications 
+1. If you have another database on your PostgresQL instance, disconnect and reconnect using that database. You may need to create a new temporary database for this purpose. The following step will not work if you are connecting to the database that is being renamed.
+1. Run `ALTER DATABASE augur RENAME TO collectoss;` (or choose your own new name)
+1. Ensure that the new database name is updated in your docker container configuration for CollectOSS (via environment variables, specifically for the database, core, and flower services).
+1. If you created a temporary database for an earlier step, you can now connect to the newly renamed database and drop the test database.
+1. Start CollectOSS again (such as with `docker start collectoss-redis-1 collectoss-core-1 collectoss-rabbitmq-1 collectoss-flower-1 collectoss-keyman-1 collectoss-core-1`) to ensure that everything comes up the way you expect.
+1. Ensure other downstream applications that connect to your database are updated with the new database name. Examples of these downstreams may include:
+    - The [collectoss-monitoring](https://github.com/chaoss/collectoss-monitoring/) grafana dashboards (if in use)
+    - [8Knot](https://github.com/oss-aspen/8Knot/)
+    - any other downstream tools connecting to your database for analysis work (scripts, Jupyter notebooks, etc).
