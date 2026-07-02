@@ -1,5 +1,7 @@
 This page covers migrating from CollectOSS v1.0 to CollectOSS v1.1. Since this release contains several changes that may affect the configuration of existing instances, we are providing this migration guide with suggestions for how to handle some of the changes.
 
+If you would like maintainer assistance with any of these steps, or if you have questions that are not addressed here, you can use the [CHAOSS Slack](https://chaoss.community/kb-getting-started/) workspace in the #wg-collectoss-8knot channel to contact the maintainers.
+
 ## Schema names
 
 v1.1 has renamed the core database schemas. If you have queries that are hardcoded to relying on the schema names, please rename them as follows:
