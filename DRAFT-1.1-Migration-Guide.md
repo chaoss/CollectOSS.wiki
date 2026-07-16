@@ -23,32 +23,46 @@ If your application relies on fully qualified names, replacing the old name in y
 
 ### Column Names
 
-These are the renames that are the most likely to break downstream applications that are connecting to the CollectOSS database.
-
-Some column names were updated as part of this version. The affected columns are:
+**What**: some column names within the core `data` schema were updated as part of this version:
 
 - `data.pull_requests.pr_augur_contributor_id` is now known as `data.pull_requests.pr_contributor_id`
 - `data.pull_requests.pr_augur_issue_id` is now known as `data.pull_requests.pr_issue_id`
 
+**Why**: The old project name was encoded directly into the column names. Unfortunately, it is not technically possible to configure CollectOSS to preserve the functioning of both names in order to provide a transition period.
+
+**Impact**: Any applications connecting to CollectOSS that make queries involving the affected columns must be updated to use the new column names in their queries. This is a breaking change and is the one that is most likely to break downstream applications that are connecting to the CollectOSS database since the `pull_requests` table is relatively commonly used.
+
 ### Table Names
-Some table names were also updated as part of this version. Both of these are unlikely to have been in active use, but there may still be breakage if anything downstream was relying on them. The affected tables are:
+
+**What**: Some table names were also updated as part of this version:
 
 - operations.augur_settings is now known as `operations.legacy_settings`
 - spdx.augur_repo_map is now known as `spdx.repo_map`
 
+**Why**: The old project name was encoded directly into the table names. Unfortunately, it is not technically possible to configure CollectOSS to preserve the functioning of both names in order to provide a transition period.
+
+**Impact**: Any applications connecting to CollectOSS that make queries involving the affected tables must be updated to use the new column names in their queries. This is a breaking change but the impact may likely be relatively small since both of these tables were either barely being used anyway, or were located inside a schema that we suspect has not been in active use for some time.
 
 ### Other database Names
 
-Other, more internal elements of the database schema were also renamed. Because these are only constrants and sequences, they are very unlikely to be depended-upon by any downstreams. Here they are for completeness:
+**What**: Other, more internal elements of the database schema were also renamed:
 
 - Sequence `spdx.augur_repo_map_map_id_seq` was renamed to `spdx.repo_map_map_id_seq`
 - Foreign Key Constraint `data.pull_requests.pull_requests_pr_augur_contributor_id_fkey` was renamed to `data.pull_requests.pull_requests_contributor_id_fkey`
 
-## Environment Variables
 
-CollectOSS v1.1 introduces a new environment variable subsystem that allows the application to read from environment variables that are present with either the new `COLLECTOSS_` or the old `AUGUR_` prefixes. We recommend you migrate to the new names at your convenience. 
+**Why**: The old project name was encoded directly into the names of these elements. Unfortunately, it is not technically possible to configure CollectOSS to preserve the functioning of both names in order to provide a transition period.
 
-Any environment variables that don't have a prefix, such as `CONFIG_DATADIR` can remain the same.
+**Impact**: Because these elements are generally more internal database structures (constraints and sequences), they are very unlikely to cause breakage.
+
+## (optional) Environment Variables
+
+**What**: CollectOSS v1.1 has changed the name of its environment variables to prefer environment variables prefixed with `COLLECTOSS_` rather than `AUGUR_` by default. Any environment variables that don't have a prefix, such as `CONFIG_DATADIR` can remain the same.
+
+**Why**: The old project name was encoded directly into most of the environment variable names that CollectOSS used for fetching configuration values. CollectOSS v1.1 introduces a new environment variable subsystem that allows the application to read from environment variables that are present with _either_ the new `COLLECTOSS_` or the old `AUGUR_` prefixes (with the newer naming preferred if variables with both names are present. This change prepares the application for a future removal of support for the old naming scheme (the date for this is unplanned and will likely be in the far future).
+
+**Impact**: This is a low-impact optional migration step that can be completed at any time. Because the new subsystem allows for ether name to be used, we _recommend_, but do not require you migrate to the new names at your convenience. Migration can happen one variable at a time if a slower transition is desired.
+
 
 ## Config File Naming
 
