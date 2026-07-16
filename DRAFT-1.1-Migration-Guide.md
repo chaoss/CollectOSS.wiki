@@ -1,8 +1,11 @@
-This page covers migrating from CollectOSS v1.0 to CollectOSS v1.1. Since this release contains several changes that may affect the configuration of existing instances, we are providing this migration guide with suggestions for how to handle some of the changes.
+This page covers migrating from CollectOSS v1.0 to CollectOSS v1.1. Since this release contains several changes that affect downstream consumers of the CollectOSS database and may also affect the configuration of existing instances, we are providing this migration guide with suggestions for how to handle some of the changes.
 
 If you would like maintainer assistance with any of these steps, or if you have questions that are not addressed here, you can use the [CHAOSS Slack](https://chaoss.community/kb-getting-started/) workspace in the #wg-collectoss-8knot channel to contact the maintainers.
 
-## Schema names
+## Database Names
+This is the most breaking category of changes in this release because there is no way to enable a soft migration.
+
+### Schema names
 
 v1.1 has renamed the core database schemas. If you have queries that are hardcoded to relying on the schema names, please rename them as follows:
 - `augur_data` -> `data`
@@ -14,6 +17,30 @@ If your deployment has downstream applications relying on hardcoded schemas, we 
 
 > [!NOTE]  
 > The `data` and `operations` schemas are considered internal to CollectOSS and may be subject to breaking changes. In a future version, we will be introducing a `stable` schema that will be tested and will become part of our public/stable API commitment.
+
+### Table Names
+Some table names were updated as part of this version. The affected tables are:
+
+- operations.augur_settings is now known as `operations.legacy_settings`
+- spdx.augur_repo_map is now known as `spdx.repo_map`
+
+Both of these are unlikely to have been in active use.
+
+### Column Names
+
+Some column names were updated as part of this version. The affected columns are:
+
+- `data.pull_requests.pr_augur_contributor_id` is now known as `data.pull_requests.pr_contributor_id`
+- `data.pull_requests.pr_augur_issue_id` is now known as `data.pull_requests.pr_issue_id`
+
+
+### Other database Names
+
+Other, more internal elements of the database schema were also renamed:
+
+- Sequence `spdx.augur_repo_map_map_id_seq` was renamed to `spdx.repo_map_map_id_seq`
+- Foreign Key Constraint `data.pull_requests.pull_requests_pr_augur_contributor_id_fkey` was renamed to `data.pull_requests.pull_requests_contributor_id_fkey`
+
 
 ## Environment Variables
 
