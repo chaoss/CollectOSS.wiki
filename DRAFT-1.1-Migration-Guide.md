@@ -55,7 +55,9 @@ CollectOSS v1.1 also changed the name of the primary config file from `augur.jso
 
 ## RabbitMQ
 
-The custom RabbitMQ image that Augur shipped with was known to require the RabbitMQ credentials to be provided at build time (which were then baked into the image). CollectOSS v1.1 removes this problem by eliminating redundant or moot configuration files/lines, and relies on environment variables and path mounts, along with the upstream `rabbitmq:4.1-management-alpine` container image to provide the RabbitMQ service for the data collection portions of CollectOSS.
+The custom RabbitMQ image that Augur shipped with was known to require the RabbitMQ credentials to be provided at build time (which were then baked into the image). CollectOSS v1.1 simplifies the configuration files and relies on the upstream `rabbitmq:4.1-management-alpine` container image to provide the RabbitMQ service for the data collection portions of CollectOSS.
+
+To migrate, update your docker compose file to use the `rabbitmq:4.1-management-alpine` image for the rabbitmq service and specify the environment variables and path mounts based on the example provided in the `docker-compose.yml` in the root of the repo.
 
 ## Optional: Database rename
 This part concerns renaming your database. This is a breaking change for anything that is connected to your database and is completely optional. It is recommended, but not required to perform this step after you have already migrated to collectoss 1.1.
