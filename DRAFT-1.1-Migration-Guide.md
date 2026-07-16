@@ -18,29 +18,28 @@ If your deployment has downstream applications relying on hardcoded schemas, we 
 > [!NOTE]  
 > The `data` and `operations` schemas are considered internal to CollectOSS and may be subject to breaking changes. In a future version, we will be introducing a `stable` schema that will be tested and will become part of our public/stable API commitment.
 
-### Table Names
-Some table names were updated as part of this version. The affected tables are:
-
-- operations.augur_settings is now known as `operations.legacy_settings`
-- spdx.augur_repo_map is now known as `spdx.repo_map`
-
-Both of these are unlikely to have been in active use.
-
 ### Column Names
+
+These are the renames that are the most likely to break downstream applications that are connecting to the CollectOSS database.
 
 Some column names were updated as part of this version. The affected columns are:
 
 - `data.pull_requests.pr_augur_contributor_id` is now known as `data.pull_requests.pr_contributor_id`
 - `data.pull_requests.pr_augur_issue_id` is now known as `data.pull_requests.pr_issue_id`
 
+### Table Names
+Some table names were also updated as part of this version. Both of these are unlikely to have been in active use, but there may still be breakage if anything downstream was relying on them. The affected tables are:
+
+- operations.augur_settings is now known as `operations.legacy_settings`
+- spdx.augur_repo_map is now known as `spdx.repo_map`
+
 
 ### Other database Names
 
-Other, more internal elements of the database schema were also renamed:
+Other, more internal elements of the database schema were also renamed. Because these are only constrants and sequences, they are very unlikely to be depended-upon by any downstreams. Here they are for completeness:
 
 - Sequence `spdx.augur_repo_map_map_id_seq` was renamed to `spdx.repo_map_map_id_seq`
 - Foreign Key Constraint `data.pull_requests.pull_requests_pr_augur_contributor_id_fkey` was renamed to `data.pull_requests.pull_requests_contributor_id_fkey`
-
 
 ## Environment Variables
 
