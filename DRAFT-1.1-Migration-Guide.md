@@ -6,14 +6,17 @@ If you would like maintainer assistance with any of these steps, or if you have 
 This is the most breaking category of changes in this release because there is no way to enable a soft migration.
 
 ### Schema names
-
-v1.1 has renamed the core database schemas. If you have queries that are hardcoded to relying on the schema names, please rename them as follows:
+**What**: v1.1 has renamed the core database schemas as follows:
 - `augur_data` -> `data`
 - `augur_operations` -> `operations`
 
-Unfortunately, it is not technically possible to configure CollectOSS to preserve the functioning of both names in order to provide a transition period.
+**Why**: The old project name was encoded directly into the schema names. Unfortunately, it is not technically possible to configure CollectOSS to preserve the functioning of both names in order to provide a transition period.
 
-If your deployment has downstream applications relying on hardcoded schemas, we encourage you to update your downstream applications to utilize the [postgres schema search path](https://www.postgresql.org/docs/current/ddl-schemas.html#DDL-SCHEMAS-PATH). We recommend setting the search path so that it contains the string `data,augur_data`, ensuring that any unqualified table queries will first hit `data` (the new schema name) if it is present, falling back to `augur_data` (the old name) if it isn't. This also makes the transition easier since it reduces the need to coordinate and deploy updates to multiple applications at the same time. 
+**Impact**: Any applications that are hardcoded to relying on the schema names in queries (such as when fully-qualifying column names), must be updated to use the new names.  This is a breaking change.
+
+If your deployment has downstream applications relying on hardcoded schemas, we encourage you to update your downstream applications to utilize the [postgres schema search path](https://www.postgresql.org/docs/current/ddl-schemas.html#DDL-SCHEMAS-PATH). We recommend setting the search path so that it contains the string `data,augur_data`, ensuring that any table names in queries that are not fully-qualified will first be searched for in `data` (the new schema name) if it is present, falling back to `augur_data` (the old name) if it isn't. This method is recommended because it also helps makes the transition easier since it reduces the need to coordinate and deploy updates to multiple applications (such as 8Knot) at the same time.
+ 
+If your application relies on fully qualified names, replacing the old name in your queries with the new one is also a valid (but not recommended) migration strategy.
 
 > [!NOTE]  
 > The `data` and `operations` schemas are considered internal to CollectOSS and may be subject to breaking changes. In a future version, we will be introducing a `stable` schema that will be tested and will become part of our public/stable API commitment.
