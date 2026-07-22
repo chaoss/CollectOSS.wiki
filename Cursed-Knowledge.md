@@ -7,3 +7,5 @@ Inspired by the Immich list of [Cursed Knowledge](https://immich.app/cursed-know
 
 
 
+## Every pull request is an issue, but not every issue is a pull request.
+https://docs.github.com/en/rest/issues/labels?apiVersion=2026-03-10&versionId=free-pro-team%40latest&productId=rest
