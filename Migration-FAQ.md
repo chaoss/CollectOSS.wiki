@@ -2,32 +2,16 @@
 
 Long story short, the Augur project has been moved outside of the CHAOSS organization and is no longer part of CHAOSS. See [this announcement](https://chaoss.community/public-update-on-recent-events-at-chaoss/) from the CHAOSS board for more details.
 
-## How does this project relate to other similar projects?
+More detailed answers to this and other questions, such as:
+- How does this project relate to other similar projects?
+- Why was there a fork?
+- Whats the reasoning behind the name?
 
-CollectOSS, like Augur before it, is focused on gathering data from git-based forges, enabling downstream tools such as 8Knot to utilize the data for community health analysis. Acknowledgement of the shared history, and all the people who helped get this project to where it is, can be found in the [CREDITS.md](https://github.com/chaoss/CollectOSS/blob/main/CREDITS.md) file.
-
-While both projects are originally based on the same Python codebase, the two are now separate, independent projects with different governance and set of maintainers behind each. 
-
-CollectOSS is not an AI rewrite, it is a continuation of the work that came before it with a stronger focus on open,  community-first development practices.
-
-## Why was the new name chosen?
-
-The name CollectOSS (pronounced: collect us) was picked as a nod to the purpose of the project (collecting data on open source repositories) while being easy-to-remember. The OSS suffix is also intended to evoke a shared purpose with the CHAOSS organization, whose name also ends with OSS.
+Can be found on the project website at https://collectoss.org
 
 ## Who are the maintainers?
 
-To provide the project with a strong community foundation, this project is stewarded by a transition team of maintainers. Those maintainers are:
-
-- Adrian Edwards  
-- Josh Berkus  
-- Cali Dolfi  
-- Shlok Gilda
-
-More information can be found in [MAINTAINERS.md](https://github.com/chaoss/CollectOSS/blob/main/MAINTAINERS.md)
-
-## How will the project be governed?
-
-The transitional maintainer team has introduced a governance process that is based on a template from the CNCF. This document is available at [GOVERNANCE.md](https://github.com/chaoss/CollectOSS/blob/main/GOVERNANCE.md) in the repository and outlines the policies and procedures for maintainer addition, maintainer removal, voting, governance changes, and more. Feedback is always welcome and changes to this document are possible with a ⅔ vote of the maintainers.
+To provide the project with a strong community foundation, this project is stewarded by a transition team of maintainers. Those maintainers are listed in [MAINTAINERS.md](https://github.com/chaoss/CollectOSS/blob/main/MAINTAINERS.md)
 
 ## Why did the repository get rebased?
 
