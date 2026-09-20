@@ -7,7 +7,7 @@ More detailed answers to this and other questions, such as:
 - Why was there a fork?
 - Whats the reasoning behind the name?
 
-Can be found on the project website at https://collectoss.org
+Can be found on the project website at https://collectoss.org#faq
 
 ## Who are the maintainers?
 
