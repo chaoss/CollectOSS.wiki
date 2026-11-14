@@ -13,4 +13,7 @@ Inspired by the Immich list of [Cursed Knowledge](https://immich.app/cursed-know
 
 [source](https://docs.github.com/en/rest/issues/labels?apiVersion=2026-03-10&versionId=free-pro-team%40latest&productId=rest)
 
+Also apparrently discussions share the same numberspace (see https://github.com/chaoss/CollectOSS/discussions/553, its one of the first 10 discussions on this repo but has a high number)
+
+
 ## github sometimes posts PR Review comments as regular comments
